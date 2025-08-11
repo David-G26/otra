@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+    text-align: center;
+    color: #5a2a4d;
+}
+
+.titulo h1 {
+    margin-top: 20px;
+    font-size: 2.5rem;
+    color: #d63384;
+    text-shadow: 2px 2px #ffb3c6;
+}
+
+.titulo p {
+    font-size: 1.2rem;
+    color: #a64d79;
+}
+
+.jardin {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 30px;
+}
+
+.flor {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    background: url('florcita.png') no-repeat center center;
+    background-size: contain;
+    cursor: pointer;
+    animation: flotar 3s ease-in-out infinite;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 0; /* ya no redondo */
+}
+
+.flor:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 25px rgba(255, 20, 147, 0.9);
+    border: none;
+}
+
+.flor::before,
+.flor::after {
+    content: none;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.mensaje-oculto {
+    display: none;
+    margin-top: 30px;
+    font-size: 1.5rem;
+    color: #8b3a62;
+    background: rgba(255, 182, 193, 0.8);
+    padding: 15px 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    animation: aparecer 0.5s ease-in-out;
+    max-width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: 'Lucida Handwriting', cursive, 'Comic Sans MS', cursive, sans-serif;
+    font-style: italic;
+    font-size: 1.6rem;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

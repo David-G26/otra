@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Frases</title>
+    <link href="universo.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div id="instrucciones">
+        <h2>💜 Instrucciones 💜</h2>
+        <p>Presiona las frases que aparezcan para ganar puntos.  
+        Cuando quieras, abre la tienda para canjear premios.</p>
+        <button id="comenzarBtn">Comenzar</button>
+    </div>
+
+    <div id="puntaje">Puntos: 0</div>
+    <div id="juego"></div>
+
+    <!-- Botón para abrir/cerrar tienda, siempre visible -->
+    <button id="toggleTiendaBtn" style="position: fixed; top: 10px; right: 10px; z-index: 10000;">🛍 Tienda</button>
+
+    <div id="tienda" style="display:none;">
+        <h2>🛍 Tienda de Premios</h2>
+        <button onclick="canjearPremio('fraseEspecial', 50)">Frase especial 🔥</button>
+        <button onclick="canjearPremio('preguntaEspecial', 80)">Pregunta sin negarme ❓</button>
+        <button onclick="canjearPremio('poemaEspecial', 100)">Poema especial 💌</button>
+        <button onclick="canjearPremio('sorpresa', 120)">Premio sorpresa 🎁</button>
+        <br><br>
+        <button onclick="cerrarTienda()">Cerrar Tienda</button>
+    </div>
+
+    <div id="premioModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2 id="tituloPremio"></h2>
+            <p id="contenidoPremio"></p>
+        </div>
+    </div>
+
+    <script src="universo.js"></script>
+</body>
+</html>
